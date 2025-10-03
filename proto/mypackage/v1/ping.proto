@@ -1,0 +1,37 @@
+syntax = "proto3";
+//package mypackage.v1;
+
+service MyService {
+  rpc MyUnary(MyUnaryRequest) returns (MyUnaryResponse);
+  rpc MyServerStream(MyServerStreamRequest) returns (stream MyServerStreamResponse);
+  rpc MyClientStream(stream MyClientStreamRequest) returns (MyClientStreamResponse);
+  rpc MyBiDirectionStream(stream MyBiDirectionStreamRequest) returns (stream MyBiDirectionStreamResponse);
+}
+
+message MyUnaryRequest {
+  string message = 1;
+}
+message MyUnaryResponse {
+  string message = 1;
+}
+
+message MyServerStreamRequest {
+  string message = 1;
+}
+message MyServerStreamResponse {
+  string message = 1;
+}
+
+message MyClientStreamRequest {
+  string message = 1;
+}
+message MyClientStreamResponse {
+  string message = 1;
+}
+
+message MyBiDirectionStreamRequest {
+  string message = 1;
+}
+message MyBiDirectionStreamResponse {
+  string message = 1;
+}
