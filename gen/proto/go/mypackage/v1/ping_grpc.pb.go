@@ -4,7 +4,7 @@
 // - protoc             (unknown)
 // source: mypackage/v1/ping.proto
 
-package v1
+package mypackagev1
 
 import (
 	context "context"
@@ -19,10 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MyService_MyUnary_FullMethodName             = "/MyService/MyUnary"
-	MyService_MyServerStream_FullMethodName      = "/MyService/MyServerStream"
-	MyService_MyClientStream_FullMethodName      = "/MyService/MyClientStream"
-	MyService_MyBiDirectionStream_FullMethodName = "/MyService/MyBiDirectionStream"
+	MyService_MyUnary_FullMethodName             = "/mypackage.v1.MyService/MyUnary"
+	MyService_MyServerStream_FullMethodName      = "/mypackage.v1.MyService/MyServerStream"
+	MyService_MyClientStream_FullMethodName      = "/mypackage.v1.MyService/MyClientStream"
+	MyService_MyBiDirectionStream_FullMethodName = "/mypackage.v1.MyService/MyBiDirectionStream"
 )
 
 // MyServiceClient is the client API for MyService service.
@@ -196,7 +196,7 @@ type MyService_MyBiDirectionStreamServer = grpc.BidiStreamingServer[MyBiDirectio
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var MyService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "MyService",
+	ServiceName: "mypackage.v1.MyService",
 	HandlerType: (*MyServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{

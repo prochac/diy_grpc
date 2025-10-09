@@ -1,5 +1,5 @@
 syntax = "proto3";
-//package mypackage.v1;
+package mypackage.v1;
 
 service MyService {
   rpc MyUnary(MyUnaryRequest) returns (MyUnaryResponse);

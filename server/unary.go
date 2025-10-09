@@ -14,7 +14,7 @@ type grpcStatus interface {
 	GRPCStatus() int32
 }
 
-func myUnaryHandler[REQ, RES proto.Message](
+func myUnaryHandler[T any, REQ protoRequest[T], RES proto.Message](
 	fn func(ctx context.Context, req REQ) (RES, error),
 ) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
@@ -26,7 +26,7 @@ func myUnaryHandler[REQ, RES proto.Message](
 		w.Header().Set("Trailer", trailerStatus)
 		w.Header().Add("Trailer", trailerMessage)
 		w.WriteHeader(http.StatusOK)
-		var req REQ
+		req := REQ(new(T))
 		if err := readMessage(r.Body, req); err != nil {
 			log.Printf("Could not decode request: %v", err)
 			w.Header().Set(trailerStatus, "2")

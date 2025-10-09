@@ -4,7 +4,7 @@
 // 	protoc        (unknown)
 // source: mypackage/v1/ping.proto
 
-package v1
+package mypackagev1
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -377,7 +377,7 @@ var File_mypackage_v1_ping_proto protoreflect.FileDescriptor
 
 const file_mypackage_v1_ping_proto_rawDesc = "" +
 	"\n" +
-	"\x17mypackage/v1/ping.proto\"*\n" +
+	"\x17mypackage/v1/ping.proto\x12\fmypackage.v1\"*\n" +
 	"\x0eMyUnaryRequest\x12\x18\n" +
 	"\amessage\x18\x01 \x01(\tR\amessage\"+\n" +
 	"\x0fMyUnaryResponse\x12\x18\n" +
@@ -393,12 +393,13 @@ const file_mypackage_v1_ping_proto_rawDesc = "" +
 	"\x1aMyBiDirectionStreamRequest\x12\x18\n" +
 	"\amessage\x18\x01 \x01(\tR\amessage\"7\n" +
 	"\x1bMyBiDirectionStreamResponse\x12\x18\n" +
-	"\amessage\x18\x01 \x01(\tR\amessage2\x99\x02\n" +
-	"\tMyService\x12,\n" +
-	"\aMyUnary\x12\x0f.MyUnaryRequest\x1a\x10.MyUnaryResponse\x12C\n" +
-	"\x0eMyServerStream\x12\x16.MyServerStreamRequest\x1a\x17.MyServerStreamResponse0\x01\x12C\n" +
-	"\x0eMyClientStream\x12\x16.MyClientStreamRequest\x1a\x17.MyClientStreamResponse(\x01\x12T\n" +
-	"\x13MyBiDirectionStream\x12\x1b.MyBiDirectionStreamRequest\x1a\x1c.MyBiDirectionStreamResponse(\x010\x01BDB\tPingProtoP\x01Z5github.com/prochac/diy_grpc/gen/proto/go/mypackage/v1b\x06proto3"
+	"\amessage\x18\x01 \x01(\tR\amessage2\x81\x03\n" +
+	"\tMyService\x12F\n" +
+	"\aMyUnary\x12\x1c.mypackage.v1.MyUnaryRequest\x1a\x1d.mypackage.v1.MyUnaryResponse\x12]\n" +
+	"\x0eMyServerStream\x12#.mypackage.v1.MyServerStreamRequest\x1a$.mypackage.v1.MyServerStreamResponse0\x01\x12]\n" +
+	"\x0eMyClientStream\x12#.mypackage.v1.MyClientStreamRequest\x1a$.mypackage.v1.MyClientStreamResponse(\x01\x12n\n" +
+	"\x13MyBiDirectionStream\x12(.mypackage.v1.MyBiDirectionStreamRequest\x1a).mypackage.v1.MyBiDirectionStreamResponse(\x010\x01B\xb1\x01\n" +
+	"\x10com.mypackage.v1B\tPingProtoP\x01ZAgithub.com/prochac/diy_grpc/gen/proto/go/mypackage/v1;mypackagev1\xa2\x02\x03MXX\xaa\x02\fMypackage.V1\xca\x02\fMypackage\\V1\xe2\x02\x18Mypackage\\V1\\GPBMetadata\xea\x02\rMypackage::V1b\x06proto3"
 
 var (
 	file_mypackage_v1_ping_proto_rawDescOnce sync.Once
@@ -414,24 +415,24 @@ func file_mypackage_v1_ping_proto_rawDescGZIP() []byte {
 
 var file_mypackage_v1_ping_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
 var file_mypackage_v1_ping_proto_goTypes = []any{
-	(*MyUnaryRequest)(nil),              // 0: MyUnaryRequest
-	(*MyUnaryResponse)(nil),             // 1: MyUnaryResponse
-	(*MyServerStreamRequest)(nil),       // 2: MyServerStreamRequest
-	(*MyServerStreamResponse)(nil),      // 3: MyServerStreamResponse
-	(*MyClientStreamRequest)(nil),       // 4: MyClientStreamRequest
-	(*MyClientStreamResponse)(nil),      // 5: MyClientStreamResponse
-	(*MyBiDirectionStreamRequest)(nil),  // 6: MyBiDirectionStreamRequest
-	(*MyBiDirectionStreamResponse)(nil), // 7: MyBiDirectionStreamResponse
+	(*MyUnaryRequest)(nil),              // 0: mypackage.v1.MyUnaryRequest
+	(*MyUnaryResponse)(nil),             // 1: mypackage.v1.MyUnaryResponse
+	(*MyServerStreamRequest)(nil),       // 2: mypackage.v1.MyServerStreamRequest
+	(*MyServerStreamResponse)(nil),      // 3: mypackage.v1.MyServerStreamResponse
+	(*MyClientStreamRequest)(nil),       // 4: mypackage.v1.MyClientStreamRequest
+	(*MyClientStreamResponse)(nil),      // 5: mypackage.v1.MyClientStreamResponse
+	(*MyBiDirectionStreamRequest)(nil),  // 6: mypackage.v1.MyBiDirectionStreamRequest
+	(*MyBiDirectionStreamResponse)(nil), // 7: mypackage.v1.MyBiDirectionStreamResponse
 }
 var file_mypackage_v1_ping_proto_depIdxs = []int32{
-	0, // 0: MyService.MyUnary:input_type -> MyUnaryRequest
-	2, // 1: MyService.MyServerStream:input_type -> MyServerStreamRequest
-	4, // 2: MyService.MyClientStream:input_type -> MyClientStreamRequest
-	6, // 3: MyService.MyBiDirectionStream:input_type -> MyBiDirectionStreamRequest
-	1, // 4: MyService.MyUnary:output_type -> MyUnaryResponse
-	3, // 5: MyService.MyServerStream:output_type -> MyServerStreamResponse
-	5, // 6: MyService.MyClientStream:output_type -> MyClientStreamResponse
-	7, // 7: MyService.MyBiDirectionStream:output_type -> MyBiDirectionStreamResponse
+	0, // 0: mypackage.v1.MyService.MyUnary:input_type -> mypackage.v1.MyUnaryRequest
+	2, // 1: mypackage.v1.MyService.MyServerStream:input_type -> mypackage.v1.MyServerStreamRequest
+	4, // 2: mypackage.v1.MyService.MyClientStream:input_type -> mypackage.v1.MyClientStreamRequest
+	6, // 3: mypackage.v1.MyService.MyBiDirectionStream:input_type -> mypackage.v1.MyBiDirectionStreamRequest
+	1, // 4: mypackage.v1.MyService.MyUnary:output_type -> mypackage.v1.MyUnaryResponse
+	3, // 5: mypackage.v1.MyService.MyServerStream:output_type -> mypackage.v1.MyServerStreamResponse
+	5, // 6: mypackage.v1.MyService.MyClientStream:output_type -> mypackage.v1.MyClientStreamResponse
+	7, // 7: mypackage.v1.MyService.MyBiDirectionStream:output_type -> mypackage.v1.MyBiDirectionStreamResponse
 	4, // [4:8] is the sub-list for method output_type
 	0, // [0:4] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name

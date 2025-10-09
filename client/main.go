@@ -4,7 +4,9 @@ import (
 	"context"
 	"crypto/tls"
 	"errors"
+	"fmt"
 	"io"
+	"strconv"
 
 	mypackagev1 "github.com/prochac/diy_grpc/gen/proto/go/mypackage/v1"
 	"golang.org/x/sync/errgroup"
@@ -24,6 +26,7 @@ func main() {
 		panic(err)
 	}
 	c := mypackagev1.NewMyServiceClient(conn)
+	fmt.Println("### MyUnary ###")
 	{
 		resp, err := c.MyUnary(context.Background(), &mypackagev1.MyUnaryRequest{
 			Message: "Hello from gRPC client",
@@ -31,8 +34,9 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		println("unary", resp.Message)
+		fmt.Println("unary", resp.Message)
 	}
+	fmt.Println("### MyServerStream ###")
 	{
 		str, err := c.MyServerStream(context.Background(), &mypackagev1.MyServerStreamRequest{
 			Message: "Hello from gRPC client",
@@ -48,9 +52,10 @@ func main() {
 			if err != nil {
 				panic(err)
 			}
-			println("sever-stream", resp.Message)
+			fmt.Println("sever-stream", resp.Message)
 		}
 	}
+	fmt.Println("### MyClientStream ###")
 	{
 		str, err := c.MyClientStream(context.Background())
 		if err != nil {
@@ -66,8 +71,9 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		println("client-stream", resp.Message)
+		fmt.Println("client-stream", resp.Message)
 	}
+	fmt.Println("### MyBiDirectionStream ###")
 	{
 		str, err := c.MyBiDirectionStream(context.Background())
 		if err != nil {
@@ -89,12 +95,12 @@ func main() {
 				if err != nil {
 					return err
 				}
-				println("bidi recv", resp.Message)
+				fmt.Println("bidi recv", resp.Message)
 			}
 		})
 		errG.Go(func() error {
-			for i := 0; i < 10; i++ {
-				if err := str.Send(&mypackagev1.MyBiDirectionStreamRequest{Message: "msg from loop"}); err != nil {
+			for i := 1; i <= 10; i++ {
+				if err := str.Send(&mypackagev1.MyBiDirectionStreamRequest{Message: strconv.Itoa(i) + ". msg from loop"}); err != nil {
 					return err
 				}
 			}

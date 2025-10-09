@@ -1,64 +1,77 @@
 package main
 
 import (
+	"context"
 	"errors"
+	"fmt"
 	"io"
+	"iter"
 	"log"
 	"net/http"
-	"strings"
+	"strconv"
 
-	mypackagev1 "github.com/prochac/diy_grpc/gen/proto/go/mypackage/v1"
-	"golang.org/x/sync/errgroup"
+	"google.golang.org/protobuf/proto"
 )
 
-func myBiDirectionStreamHandler(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost || r.Header.Get("Content-Type") != contentType {
-		http.Error(w, "Invalid gRPC request format", http.StatusBadRequest)
-		return
-	}
-	w.Header().Set("Content-Type", contentType)
-	w.Header().Set("Trailer", trailerStatus)
-	w.Header().Add("Trailer", trailerMessage)
-	w.WriteHeader(http.StatusOK)
-	var msgs []string
-	errG, _ := errgroup.WithContext(r.Context())
-	errG.Go(func() error {
-		for {
-			msgIn := &mypackagev1.MyBiDirectionStreamRequest{}
-			err := readMessage(r.Body, msgIn)
-			if errors.Is(err, io.EOF) {
-				return nil
+func myBiDirectionStreamHandler[T any, REQ protoRequest[T], RES proto.Message](
+	fn func(ctx context.Context, reqs iter.Seq2[REQ, error]) (iter.Seq2[RES, error], error),
+) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodPost || r.Header.Get("Content-Type") != contentType {
+			http.Error(w, "Invalid gRPC request format", http.StatusBadRequest)
+			return
+		}
+		w.Header().Set("Content-Type", contentType)
+		w.Header().Set("Trailer", trailerStatus)
+		w.Header().Add("Trailer", trailerMessage)
+		w.WriteHeader(http.StatusOK)
+		reqs := iter.Seq2[REQ, error](func(yield func(REQ, error) bool) {
+			for {
+				req := REQ(new(T))
+				err := readMessage(r.Body, req)
+				if errors.Is(err, io.EOF) {
+					return
+				}
+				if err != nil {
+					if !yield(req, fmt.Errorf("decoding request: %w", err)) {
+						return
+					}
+				}
+				if !yield(req, nil) {
+					return
+				}
 			}
+		})
+		resp, err := fn(r.Context(), reqs)
+		if err != nil {
+			respStatus := "2"
+			var gs grpcStatus
+			if errors.As(err, &gs) {
+				respStatus = strconv.FormatInt(int64(gs.GRPCStatus()), 10)
+			}
+			w.Header().Set(trailerStatus, respStatus)
+			w.Header().Set(trailerMessage, err.Error())
+			return
+		}
+		for res, err := range resp {
 			if err != nil {
-				return err
+				respStatus := "2"
+				var gs grpcStatus
+				if errors.As(err, &gs) {
+					respStatus = strconv.FormatInt(int64(gs.GRPCStatus()), 10)
+				}
+				w.Header().Set(trailerStatus, respStatus)
+				w.Header().Set(trailerMessage, err.Error())
+				return
 			}
-			msgs = append(msgs, msgIn.Message)
+
+			if err := sendMessage(w, res); err != nil {
+				log.Printf("Failed to send first message: %v", err)
+				w.Header().Set(trailerStatus, "2")
+				w.Header().Set(trailerMessage, err.Error())
+				return
+			}
 		}
-	})
-	errG.Go(func() error {
-		for {
-			msgOut := &mypackagev1.MyBiDirectionStreamResponse{
-				Message: "Server message",
-			}
-			if err := sendMessage(w, msgOut); err != nil {
-				return err
-			}
-			return nil
-		}
-	})
-	if err := errG.Wait(); err != nil {
-		log.Printf("Could not decode request: %v", err)
-		w.Header().Set(trailerStatus, "2")
-		w.Header().Set(trailerMessage, err.Error())
-		return
+		w.Header().Set(trailerStatus, "0")
 	}
-	finalMsgOut := &mypackagev1.MyBiDirectionStreamResponse{
-		Message: "Final server message: " + strings.Join(msgs, ", ") + ", End of stream",
-	}
-	if err := sendMessage(w, finalMsgOut); err != nil {
-		w.Header().Set(trailerStatus, "2")
-		w.Header().Set(trailerMessage, err.Error())
-		return
-	}
-	w.Header().Set(trailerStatus, "0")
 }

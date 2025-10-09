@@ -3,7 +3,9 @@ package main
 import (
 	"context"
 	"errors"
+	"fmt"
 	"io"
+	"iter"
 	"log"
 	"net/http"
 	"strconv"
@@ -11,8 +13,8 @@ import (
 	"google.golang.org/protobuf/proto"
 )
 
-func myClientStreamHandler[REQ, RES proto.Message](
-	fn func(ctx context.Context, reqs []REQ) (RES, error),
+func myClientStreamHandler[T any, REQ protoRequest[T], RES proto.Message](
+	fn func(ctx context.Context, reqs iter.Seq2[REQ, error]) (RES, error),
 ) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost || r.Header.Get("Content-Type") != contentType {
@@ -23,22 +25,23 @@ func myClientStreamHandler[REQ, RES proto.Message](
 		w.Header().Set("Trailer", trailerStatus)
 		w.Header().Add("Trailer", trailerMessage)
 		w.WriteHeader(http.StatusOK)
-		var reqs []REQ
-		for {
-			var req REQ
-			err := readMessage(r.Body, req)
-			if errors.Is(err, io.EOF) {
-				break
+		reqs := iter.Seq2[REQ, error](func(yield func(REQ, error) bool) {
+			for {
+				req := REQ(new(T))
+				err := readMessage(r.Body, req)
+				if errors.Is(err, io.EOF) {
+					return
+				}
+				if err != nil {
+					if !yield(req, fmt.Errorf("decoding request: %w", err)) {
+						return
+					}
+				}
+				if !yield(req, nil) {
+					return
+				}
 			}
-			if err != nil {
-				log.Printf("Could not decode request: %v", err)
-				w.Header().Set(trailerStatus, "2")
-				w.Header().Set(trailerMessage, err.Error())
-				return
-			}
-			reqs = append(reqs, req)
-		}
-		var resp RES
+		})
 		resp, err := fn(r.Context(), reqs)
 		if err != nil {
 			respStatus := "2"
