@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package mypackage.v1;
+
+message SimpleMessage {
+  // Wire type: varint
+
+  int32 id = 1;
+  int64 timestamp = 2;
+  uint32 count = 3;
+  uint64 size = 4;
+  sint32 sint32_value = 5;
+  sint64 sint64_value = 6;
+  bool bool_value = 7;
+
+  // Wire type: fixed64
+
+  fixed64 fixed64_value = 8;
+  sfixed64 sfixed64_value = 9;
+  double double_value = 10;
+
+  // Wire type: fixed32
+
+  fixed32 fixed32_value = 11;
+  sfixed32 sfixed32_value = 12;
+  float float_value = 13;
+
+  // Wire type: length-delimited
+
+  string string_value = 14;
+  bytes bytes_value = 15;
+
+  repeated int32 repeated_int32 = 16;
+  repeated fixed64 repeated_fixed64 = 17;
+  repeated string repeated_string = 18;
+  repeated int32 not_packed_int32 = 19 [packed = false];
+
+  SubMessage sub_message = 20;
+
+  map<string, string> map_string_string = 21;
+
+  oneof oneof_value {
+    string oneof_string = 22;
+
+    SubMessage oneof_sub_message = 23;
+  }
+
+  SimpleEnum simple_enum = 24;
+  repeated SimpleEnum repeated_enum = 25;
+}
+
+enum SimpleEnum {
+  SIMPLE_ENUM_UNSPECIFIED = 0;
+  SIMPLE_ENUM_VALUE_1 = 1;
+  SIMPLE_ENUM_VALUE_2 = 2;
+}
+
+message SubMessage {
+  int32 sub_id = 1;
+
+  SubMessage sub_message = 2;
+
+  message SubMessage {
+    int32 sub_id = 1;
+  }
+}
