@@ -93,6 +93,7 @@ type SimpleMessage struct {
 	NotPackedInt32  []int32                `protobuf:"varint,19,rep,name=not_packed_int32,json=notPackedInt32,proto3" json:"not_packed_int32,omitempty"`
 	SubMessage      *SubMessage            `protobuf:"bytes,20,opt,name=sub_message,json=subMessage,proto3" json:"sub_message,omitempty"`
 	MapStringString map[string]string      `protobuf:"bytes,21,rep,name=map_string_string,json=mapStringString,proto3" json:"map_string_string,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	MapStringMsg    map[string]*SubMessage `protobuf:"bytes,666,rep,name=map_string_msg,json=mapStringMsg,proto3" json:"map_string_msg,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// Types that are valid to be assigned to OneofValue:
 	//
 	//	*SimpleMessage_OneofString
@@ -281,6 +282,13 @@ func (x *SimpleMessage) GetMapStringString() map[string]string {
 	return nil
 }
 
+func (x *SimpleMessage) GetMapStringMsg() map[string]*SubMessage {
+	if x != nil {
+		return x.MapStringMsg
+	}
+	return nil
+}
+
 func (x *SimpleMessage) GetOneofValue() isSimpleMessage_OneofValue {
 	if x != nil {
 		return x.OneofValue
@@ -397,7 +405,7 @@ type SubMessage_SubMessage struct {
 
 func (x *SubMessage_SubMessage) Reset() {
 	*x = SubMessage_SubMessage{}
-	mi := &file_mypackage_v1_alltypes_proto_msgTypes[3]
+	mi := &file_mypackage_v1_alltypes_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -409,7 +417,7 @@ func (x *SubMessage_SubMessage) String() string {
 func (*SubMessage_SubMessage) ProtoMessage() {}
 
 func (x *SubMessage_SubMessage) ProtoReflect() protoreflect.Message {
-	mi := &file_mypackage_v1_alltypes_proto_msgTypes[3]
+	mi := &file_mypackage_v1_alltypes_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -436,7 +444,8 @@ var File_mypackage_v1_alltypes_proto protoreflect.FileDescriptor
 
 const file_mypackage_v1_alltypes_proto_rawDesc = "" +
 	"\n" +
-	"\x1bmypackage/v1/alltypes.proto\x12\fmypackage.v1\"\xe8\b\n" +
+	"\x1bmypackage/v1/alltypes.proto\x12\fmypackage.v1\"\xa5\n" +
+	"\n" +
 	"\rSimpleMessage\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x1c\n" +
 	"\ttimestamp\x18\x02 \x01(\x03R\ttimestamp\x12\x14\n" +
@@ -456,14 +465,15 @@ const file_mypackage_v1_alltypes_proto_rawDesc = "" +
 	"floatValue\x12!\n" +
 	"\fstring_value\x18\x0e \x01(\tR\vstringValue\x12\x1f\n" +
 	"\vbytes_value\x18\x0f \x01(\fR\n" +
-	"bytesValue\x12%\n" +
-	"\x0erepeated_int32\x18\x10 \x03(\x05R\rrepeatedInt32\x12)\n" +
-	"\x10repeated_fixed64\x18\x11 \x03(\x06R\x0frepeatedFixed64\x12'\n" +
-	"\x0frepeated_string\x18\x12 \x03(\tR\x0erepeatedString\x12,\n" +
+	"bytesValue\x12)\n" +
+	"\x0erepeated_int32\x18\x10 \x03(\x05B\x02\x10\x01R\rrepeatedInt32\x12-\n" +
+	"\x10repeated_fixed64\x18\x11 \x03(\x06B\x02\x10\x01R\x0frepeatedFixed64\x12+\n" +
+	"\x0frepeated_string\x18\x12 \x03(\tB\x02\x10\x00R\x0erepeatedString\x12,\n" +
 	"\x10not_packed_int32\x18\x13 \x03(\x05B\x02\x10\x00R\x0enotPackedInt32\x129\n" +
 	"\vsub_message\x18\x14 \x01(\v2\x18.mypackage.v1.SubMessageR\n" +
 	"subMessage\x12\\\n" +
-	"\x11map_string_string\x18\x15 \x03(\v20.mypackage.v1.SimpleMessage.MapStringStringEntryR\x0fmapStringString\x12#\n" +
+	"\x11map_string_string\x18\x15 \x03(\v20.mypackage.v1.SimpleMessage.MapStringStringEntryR\x0fmapStringString\x12T\n" +
+	"\x0emap_string_msg\x18\x9a\x05 \x03(\v2-.mypackage.v1.SimpleMessage.MapStringMsgEntryR\fmapStringMsg\x12#\n" +
 	"\foneof_string\x18\x16 \x01(\tH\x00R\voneofString\x12F\n" +
 	"\x11oneof_sub_message\x18\x17 \x01(\v2\x18.mypackage.v1.SubMessageH\x00R\x0foneofSubMessage\x129\n" +
 	"\vsimple_enum\x18\x18 \x01(\x0e2\x18.mypackage.v1.SimpleEnumR\n" +
@@ -471,7 +481,10 @@ const file_mypackage_v1_alltypes_proto_rawDesc = "" +
 	"\rrepeated_enum\x18\x19 \x03(\x0e2\x18.mypackage.v1.SimpleEnumR\frepeatedEnum\x1aB\n" +
 	"\x14MapStringStringEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\r\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1aY\n" +
+	"\x11MapStringMsgEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12.\n" +
+	"\x05value\x18\x02 \x01(\v2\x18.mypackage.v1.SubMessageR\x05value:\x028\x01B\r\n" +
 	"\voneof_value\"\x8e\x01\n" +
 	"\n" +
 	"SubMessage\x12\x15\n" +
@@ -501,26 +514,29 @@ func file_mypackage_v1_alltypes_proto_rawDescGZIP() []byte {
 }
 
 var file_mypackage_v1_alltypes_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_mypackage_v1_alltypes_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_mypackage_v1_alltypes_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_mypackage_v1_alltypes_proto_goTypes = []any{
 	(SimpleEnum)(0),               // 0: mypackage.v1.SimpleEnum
 	(*SimpleMessage)(nil),         // 1: mypackage.v1.SimpleMessage
 	(*SubMessage)(nil),            // 2: mypackage.v1.SubMessage
 	nil,                           // 3: mypackage.v1.SimpleMessage.MapStringStringEntry
-	(*SubMessage_SubMessage)(nil), // 4: mypackage.v1.SubMessage.SubMessage
+	nil,                           // 4: mypackage.v1.SimpleMessage.MapStringMsgEntry
+	(*SubMessage_SubMessage)(nil), // 5: mypackage.v1.SubMessage.SubMessage
 }
 var file_mypackage_v1_alltypes_proto_depIdxs = []int32{
 	2, // 0: mypackage.v1.SimpleMessage.sub_message:type_name -> mypackage.v1.SubMessage
 	3, // 1: mypackage.v1.SimpleMessage.map_string_string:type_name -> mypackage.v1.SimpleMessage.MapStringStringEntry
-	2, // 2: mypackage.v1.SimpleMessage.oneof_sub_message:type_name -> mypackage.v1.SubMessage
-	0, // 3: mypackage.v1.SimpleMessage.simple_enum:type_name -> mypackage.v1.SimpleEnum
-	0, // 4: mypackage.v1.SimpleMessage.repeated_enum:type_name -> mypackage.v1.SimpleEnum
-	4, // 5: mypackage.v1.SubMessage.sub_message:type_name -> mypackage.v1.SubMessage.SubMessage
-	6, // [6:6] is the sub-list for method output_type
-	6, // [6:6] is the sub-list for method input_type
-	6, // [6:6] is the sub-list for extension type_name
-	6, // [6:6] is the sub-list for extension extendee
-	0, // [0:6] is the sub-list for field type_name
+	4, // 2: mypackage.v1.SimpleMessage.map_string_msg:type_name -> mypackage.v1.SimpleMessage.MapStringMsgEntry
+	2, // 3: mypackage.v1.SimpleMessage.oneof_sub_message:type_name -> mypackage.v1.SubMessage
+	0, // 4: mypackage.v1.SimpleMessage.simple_enum:type_name -> mypackage.v1.SimpleEnum
+	0, // 5: mypackage.v1.SimpleMessage.repeated_enum:type_name -> mypackage.v1.SimpleEnum
+	5, // 6: mypackage.v1.SubMessage.sub_message:type_name -> mypackage.v1.SubMessage.SubMessage
+	2, // 7: mypackage.v1.SimpleMessage.MapStringMsgEntry.value:type_name -> mypackage.v1.SubMessage
+	8, // [8:8] is the sub-list for method output_type
+	8, // [8:8] is the sub-list for method input_type
+	8, // [8:8] is the sub-list for extension type_name
+	8, // [8:8] is the sub-list for extension extendee
+	0, // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_mypackage_v1_alltypes_proto_init() }
@@ -538,7 +554,7 @@ func file_mypackage_v1_alltypes_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_mypackage_v1_alltypes_proto_rawDesc), len(file_mypackage_v1_alltypes_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   4,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

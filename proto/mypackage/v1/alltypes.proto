@@ -30,14 +30,15 @@ message SimpleMessage {
   string string_value = 14;
   bytes bytes_value = 15;
 
-  repeated int32 repeated_int32 = 16;
-  repeated fixed64 repeated_fixed64 = 17;
-  repeated string repeated_string = 18;
+  repeated int32 repeated_int32 = 16 [packed = true];
+  repeated fixed64 repeated_fixed64 = 17 [packed = true];
+  repeated string repeated_string = 18 [packed = false];
   repeated int32 not_packed_int32 = 19 [packed = false];
 
   SubMessage sub_message = 20;
 
   map<string, string> map_string_string = 21;
+  map<string, SubMessage> map_string_msg = 666;
 
   oneof oneof_value {
     string oneof_string = 22;
